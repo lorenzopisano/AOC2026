@@ -24,10 +24,10 @@ int main() {
 
     std::sort(PuzzleInput.begin(), PuzzleInput.end());
 
-    for(const auto& line : PuzzleInput)
-    {
-        std::cout << line << std::endl;
-    }
+//    for(const auto& line : PuzzleInput)
+//    {
+//        std::cout << line << std::endl;
+//    }
 
     for(int i = 0; i < PuzzleInput.size(); i++)
     {
