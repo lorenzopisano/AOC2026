@@ -7,6 +7,8 @@ bool Comparator(char a, char b)
     return Pattern.find(a) < Pattern.find(b);
 }
 
+int CalculateDistanceToTravel(char CurrentPosition, char NextPosition);
+
 int main()
 {
     auto TestInputRaw = FileReader::ReadFile("Inputs/TestInput");
@@ -21,12 +23,8 @@ int main()
     for(int i = 0; i < PuzzleInput.length(); i++)
     {
         //std::cout << "Current Char: " << PuzzleInput[i] << std::endl;
-
-        int DistanceToTravel = Pattern.find(PuzzleInput[i]) > Pattern.find(CurrentPosition)
-                ? Pattern.find(PuzzleInput[i]) - Pattern.find(CurrentPosition)
-                : (Pattern.size() - Pattern.find(CurrentPosition)) + Pattern.find(PuzzleInput[i]);
-        TotalDistance += DistanceToTravel;
-        CurrentPosition = PuzzleInput[i];
+       TotalDistance += CalculateDistanceToTravel(CurrentPosition, PuzzleInput[i]);
+       CurrentPosition = PuzzleInput[i];
     }
 
     std::cout << "Total Distance P1: " << TotalDistance << std::endl;
@@ -41,14 +39,19 @@ int main()
     for(int i = 0; i < PuzzleInput.length(); i++)
     {
         //std::cout << "Current Char: " << PuzzleInput[i] << std::endl;
-
-        int DistanceToTravel = Pattern.find(PuzzleInput[i]) > Pattern.find(CurrentPosition)
-                               ? Pattern.find(PuzzleInput[i]) - Pattern.find(CurrentPosition)
-                               : (Pattern.size() - Pattern.find(CurrentPosition)) + Pattern.find(PuzzleInput[i]);
-        TotalDistance += DistanceToTravel;
+        TotalDistance += CalculateDistanceToTravel(CurrentPosition, PuzzleInput[i]);
         CurrentPosition = PuzzleInput[i];
     }
 
     std::cout << "Total Distance P2: " << TotalDistance << std::endl;
 
+}
+
+int CalculateDistanceToTravel(char CurrentPosition, char NextPosition)
+{
+    std::string Pattern = "roygbv";
+    int DistanceToTravel = Pattern.find(NextPosition) > Pattern.find(CurrentPosition)
+                           ? Pattern.find(NextPosition) - Pattern.find(CurrentPosition)
+                           : (Pattern.size() - Pattern.find(CurrentPosition)) + Pattern.find(NextPosition);
+    return DistanceToTravel;
 }
