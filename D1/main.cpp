@@ -1,6 +1,9 @@
 #include <iostream>
 #include "../shared/FileReader.h"
 
+void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i);
+void UpdateValuesP2(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i);
+
 int main() {
 
     auto TestInputRaw = FileReader::ReadFile("Inputs/TestInputs");
@@ -8,13 +11,9 @@ int main() {
 
     std::vector<int> PuzzleInput;
 
-    int FirstCount = 0;
-    int SecondCount = 0;
-    int ThirdCount = 0;
-
-    int First = 0;
-    int Second = 0;
-    int Third = 0;
+    std::pair<int, int> FirstPair;
+    std::pair<int, int> SecondPair;
+    std::pair<int, int> ThirdPair;
 
     int CurrentCount = 0;
 
@@ -33,37 +32,93 @@ int main() {
 
     for(int i = 0; i < PuzzleInput.size(); i++)
     {
-        CurrentCount ++;
-        if( i + 1 < PuzzleInput.size() && PuzzleInput[i] != PuzzleInput[i + 1])
+        CurrentCount++;
+        if(i == PuzzleInput.size() -1)
         {
-            if (CurrentCount > FirstCount)
-            {
-                ThirdCount = SecondCount;
-                SecondCount = FirstCount;
-                FirstCount = CurrentCount;
-
-                Third = Second;
-                Second = First;
-                First = PuzzleInput[i];
-            }
-            else if (CurrentCount > SecondCount)
-            {
-                ThirdCount = SecondCount;
-                SecondCount = CurrentCount;
-
-                Third = Second;
-                Second = PuzzleInput[i];
-
-            }
-            else if (CurrentCount > ThirdCount)
-            {
-                ThirdCount = CurrentCount;
-                Third = PuzzleInput[i];
-            }
+            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            CurrentCount = 0;
+            continue;
+        }
+        else if(PuzzleInput[i] != PuzzleInput[i + 1])
+        {
+            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
             CurrentCount = 0;
         }
     }
 
-    std::cout << "ResultP1: " << First * Second * Third << std::endl;
+    std::cout << "ResultP1: " << FirstPair.second * SecondPair.second * ThirdPair.second << std::endl;
 
+    FirstPair = {FirstPair.first,0};
+    SecondPair = {FirstPair.first,0};
+    ThirdPair = {FirstPair.first,0};
+
+    CurrentCount = 0;
+
+    for(int i = 0; i < PuzzleInput.size(); i++)
+    {
+        CurrentCount++;
+        if(i == PuzzleInput.size() -1)
+        {
+            UpdateValuesP2(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            CurrentCount = 0;
+            continue;
+        }
+        else if(PuzzleInput[i] != PuzzleInput[i + 1])
+        {
+            UpdateValuesP2(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            CurrentCount = 0;
+        }
+    }
+
+    std::cout << "ResultP2: " << FirstPair.second * SecondPair.second * ThirdPair.second << std::endl;
+
+
+}
+
+void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i)
+{
+    if (CurrentCount > FirstPair.first)
+    {
+        ThirdPair = SecondPair;
+        SecondPair = FirstPair;
+        FirstPair.first = CurrentCount;
+        FirstPair.second = PuzzleInput[i];
+    }
+    else if (CurrentCount > SecondPair.first)
+    {
+        ThirdPair = SecondPair;
+
+        SecondPair.first = CurrentCount;
+        SecondPair.second = PuzzleInput[i];
+
+    }
+    else if (CurrentCount > ThirdPair.first)
+    {
+        ThirdPair.first = CurrentCount;
+        ThirdPair.second = PuzzleInput[i];
+    }
+}
+
+void UpdateValuesP2(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i)
+{
+    if (CurrentCount < FirstPair.first)
+    {
+        ThirdPair = SecondPair;
+        SecondPair = FirstPair;
+        FirstPair.first = CurrentCount;
+        FirstPair.second = PuzzleInput[i];
+    }
+    else if (CurrentCount < SecondPair.first)
+    {
+        ThirdPair = SecondPair;
+
+        SecondPair.first = CurrentCount;
+        SecondPair.second = PuzzleInput[i];
+
+    }
+    else if (CurrentCount < ThirdPair.first)
+    {
+        ThirdPair.first = CurrentCount;
+        ThirdPair.second = PuzzleInput[i];
+    }
 }
