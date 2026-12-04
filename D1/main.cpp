@@ -1,8 +1,7 @@
 #include <iostream>
 #include "../shared/FileReader.h"
 
-void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i);
-void UpdateValuesP2(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i);
+void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i, bool IsP1);
 
 int main() {
 
@@ -35,13 +34,13 @@ int main() {
         CurrentCount++;
         if(i == PuzzleInput.size() -1)
         {
-            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i, true);
             CurrentCount = 0;
-            continue;
+            break;
         }
         else if(PuzzleInput[i] != PuzzleInput[i + 1])
         {
-            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i, true);
             CurrentCount = 0;
         }
     }
@@ -59,13 +58,13 @@ int main() {
         CurrentCount++;
         if(i == PuzzleInput.size() -1)
         {
-            UpdateValuesP2(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i, false);
             CurrentCount = 0;
-            continue;
+            break;
         }
         else if(PuzzleInput[i] != PuzzleInput[i + 1])
         {
-            UpdateValuesP2(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i);
+            UpdateValues(CurrentCount, FirstPair, SecondPair, ThirdPair, PuzzleInput, i, false);
             CurrentCount = 0;
         }
     }
@@ -75,16 +74,16 @@ int main() {
 
 }
 
-void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i)
+void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i, bool IsP1)
 {
-    if (CurrentCount > FirstPair.first)
+    if (IsP1 ? CurrentCount > FirstPair.first : CurrentCount < FirstPair.first)
     {
         ThirdPair = SecondPair;
         SecondPair = FirstPair;
         FirstPair.first = CurrentCount;
         FirstPair.second = PuzzleInput[i];
     }
-    else if (CurrentCount > SecondPair.first)
+    else if (IsP1 ? CurrentCount > SecondPair.first : CurrentCount < SecondPair.first)
     {
         ThirdPair = SecondPair;
 
@@ -92,31 +91,7 @@ void UpdateValues(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<in
         SecondPair.second = PuzzleInput[i];
 
     }
-    else if (CurrentCount > ThirdPair.first)
-    {
-        ThirdPair.first = CurrentCount;
-        ThirdPair.second = PuzzleInput[i];
-    }
-}
-
-void UpdateValuesP2(int CurrentCount, std::pair<int, int>& FirstPair, std::pair<int, int>& SecondPair, std::pair<int, int>& ThirdPair, const std::vector<int>& PuzzleInput, int i)
-{
-    if (CurrentCount < FirstPair.first)
-    {
-        ThirdPair = SecondPair;
-        SecondPair = FirstPair;
-        FirstPair.first = CurrentCount;
-        FirstPair.second = PuzzleInput[i];
-    }
-    else if (CurrentCount < SecondPair.first)
-    {
-        ThirdPair = SecondPair;
-
-        SecondPair.first = CurrentCount;
-        SecondPair.second = PuzzleInput[i];
-
-    }
-    else if (CurrentCount < ThirdPair.first)
+    else if (IsP1 ? CurrentCount > ThirdPair.first : CurrentCount < ThirdPair.first)
     {
         ThirdPair.first = CurrentCount;
         ThirdPair.second = PuzzleInput[i];
